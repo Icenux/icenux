@@ -6,7 +6,7 @@ Icenux/ccc_TUI ccc
 Icenux/Live-M livem
 Icenux/displays displays
 Icenux/scrv scrv
-Icenux/sway_desktop_stats sway-desktop-stats
+Icenux/swaystat swaystat
 Icenux/arch_SGC_screensaver sgc-screensaver
 Icenux/sound sound
 Icenux/hand-written-icons hand-written-icon-theme
