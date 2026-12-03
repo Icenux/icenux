@@ -66,7 +66,7 @@ of a release like this: `gpg --import keys/<app>.asc && gpg --verify SHA256SUMS.
 | displays | `1231 9BE5 B7F6 48ED 8B5D  70E1 2D38 C9DC 9E61 6F6E` |
 | scrv | `E0B8 3C1F 064A 94CC 10B9  36DD AF95 4553 54F6 1D8A` |
 | sound | `2F08 0A14 8EDF D794 5B12  797E 2560 E766 1934 1805` |
-| swaystat | `TODO` |
+| swaystat | `2F08 0A14 8EDF D794 5B12  797E 2560 E766 1934 1805` |
 | sgc-screensaver | `9A97 F6C8 A2EC 7695 9187  4366 B9C5 9E43 05B9 CA8D` |
 | hand-written-icon-theme | `DD5D CD2E 0356 671C C1BA  25B9 F238 9B93 A01A 3947` |
 
