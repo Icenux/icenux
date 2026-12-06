@@ -1,0 +1,14 @@
+# Akce v .github/workflows jsou připnuté na SHA, samy se tedy neaktualizují. Dependabot každé pondělí
+# zvedne SHA i komentář s verzí v jednom PR.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Prague
+    groups:
+      actions:
+        patterns: ["*"]
