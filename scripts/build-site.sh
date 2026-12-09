@@ -6,6 +6,8 @@
 #   arch/x86_64/ – icenux.db (repo-add), *.pkg.tar.zst a podpisy (*.sig) klíčem Icenux: každý balíček i databáze
 #                  (u uživatele SigLevel = Required po pacman-key --add / --lsign-key klíče Icenux)
 #   icenux.asc – veřejný klíč repozitáře
+#   <aplikace>/install.sh – instalační skript aplikace, když ho její vydání má a podepsaný SHA256SUMS ho uvádí
+#                  (ccc: curl -fsSL https://icenux.github.io/icenux/ccc/install.sh | sh)
 #
 # Klíče: metadata repozitáře podepisuje klíč Icenux (keys/icenux.asc, otisk keys/fingerprint;
 # soukromý je v GNUPGHOME). Balíček se vezme jen tehdy, když sedí jeho SHA-256 v SHA256SUMS
@@ -62,9 +64,14 @@ for i in "${!apps[@]}"; do
         || die "$app $tag: SHA256SUMS není podepsaný klíčem $appfpr"
 
     # 2) podepsaný seznam je seznam povolených souborů: stahují se přesně jeho .deb/.rpm/.pkg.tar.zst
-    debs=(); rpms=(); pkgs_arch=()
+    debs=(); rpms=(); pkgs_arch=(); installer=
     while read -r _ file; do
         file=${file#\*}
+        if [ "$file" = install.sh ]; then
+            gh release download -R "$app" "$tag" -D "$dir" --pattern install.sh
+            installer=$dir/install.sh
+            continue
+        fi
         case "$file" in *.deb|*.rpm|*.pkg.tar.zst) ;; *) continue ;; esac
         [[ $file =~ ^[A-Za-z0-9][A-Za-z0-9._+~-]*\.(deb|rpm|pkg\.tar\.zst)$ ]] || die "$app $tag: nepovolené jméno souboru '$file'"
         gh release download -R "$app" "$tag" -D "$dir" --pattern "$file"
@@ -76,7 +83,7 @@ for i in "${!apps[@]}"; do
     done < "$dir/SHA256SUMS"
     [ "${#debs[@]}" -gt 0 ] || [ "${#rpms[@]}" -gt 0 ] || [ "${#pkgs_arch[@]}" -gt 0 ] \
         || die "$app $tag: SHA256SUMS neuvádí .deb, .rpm ani .pkg.tar.zst"
-    (cd "$dir" && grep -E '\.(deb|rpm|pkg\.tar\.zst)$' SHA256SUMS | sha256sum -c --quiet -) \
+    (cd "$dir" && grep -E '(\.(deb|rpm|pkg\.tar\.zst)|[ *]install\.sh)$' SHA256SUMS | sha256sum -c --quiet -) \
         || die "$app $tag: kontrolní součet balíčku nesedí"
 
     # 3) podepsaný obsah musí patřit právě této aplikaci a verzi (proti podstrčení starého balíčku)
@@ -106,6 +113,10 @@ for i in "${!apps[@]}"; do
     fi
     if [ "${#pkgs_arch[@]}" -gt 0 ]; then
         cp "${pkgs_arch[@]}" "$site/arch/x86_64/"
+    fi
+    if [ -n "$installer" ]; then
+        mkdir -p "$site/$name"
+        install -m 644 "$installer" "$site/$name/install.sh"
     fi
     summary+=("$name $tag")
     echo "build-site: $app $tag ověřeno (${#debs[@]}× deb, ${#rpms[@]}× rpm, ${#pkgs_arch[@]}× pkg.tar.zst)"
