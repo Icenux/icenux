@@ -40,7 +40,11 @@ sudo pacman -Sy livem
 
 The fingerprint is also in "Verifying the keys" below. Every package and the database are signed with the Icenux key; a
 package still gets in only through the signed `SHA256SUMS` of its release (see below).
-Arch packages exist for repo-doctor, livem, displays, scrv, sound, swaystat, sgc-screensaver and hand-written-icon-theme (not for ccc yet).
+Arch packages exist for repo-doctor, ccc, livem, displays, scrv, sound, swaystat, sgc-screensaver and hand-written-icon-theme.
+
+An app may also publish its installer here, taken from its latest release only when the signed `SHA256SUMS` lists it
+and its checksum matches: ccc's is `curl -fsSL https://icenux.github.io/icenux/ccc/install.sh | sh`. It picks the
+APT, pacman or RPM repository above for your system (PyPI with uv elsewhere) and asks before each `sudo` step.
 
 ## Verifying the keys
 
