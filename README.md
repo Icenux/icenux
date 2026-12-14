@@ -1,7 +1,7 @@
 # Icenux
 
 A shared APT, RPM and pacman (Arch) repository for my applications. It runs on GitHub Pages, no server of its own.
-Apps in it so far: [repo-doctor](https://github.com/Icenux/repo-doctor), [ccc](https://github.com/Icenux/ccc_TUI),
+Apps in it so far: [repo-doctor](https://github.com/Icenux/repo-doctor),
 [Live-M](https://github.com/Icenux/Live-M), [displays](https://github.com/Icenux/displays),
 [scrv](https://github.com/Icenux/scrv), [sound](https://github.com/Icenux/sound), [swaystat](https://github.com/Icenux/swaystat),
 [SGC Screensaver](https://github.com/Icenux/arch_SGC_screensaver) and the
@@ -20,7 +20,7 @@ echo 'deb [signed-by=/usr/share/keyrings/icenux.asc] https://icenux.github.io/ic
 sudo apt update
 ```
 
-Then install an app with `sudo apt install <package>` (`repo-doctor`, `ccc`, `livem`, `displays`, `scrv`, `sound`,
+Then install an app with `sudo apt install <package>` (`repo-doctor`, `livem`, `displays`, `scrv`, `sound`,
 `swaystat`, `sgc-screensaver`, `hand-written-icon-theme`).
 
 Arch Linux (pacman repository, signed):
@@ -40,12 +40,12 @@ sudo pacman -Sy livem
 
 The fingerprint is also in "Verifying the keys" below. Every package and the database are signed with the Icenux key; a
 package still gets in only through the signed `SHA256SUMS` of its release (see below).
-Arch packages exist for repo-doctor, livem, displays, scrv, sound, swaystat, sgc-screensaver and hand-written-icon-theme (not for ccc yet).
+Arch packages exist for repo-doctor, livem, displays, scrv, sound, swaystat, sgc-screensaver and hand-written-icon-theme, so for every app in the repository.
 
 ## Verifying the keys
 
 Before adding the source, check the fingerprint of the repository key. It is the same on the apps' website
-(<https://icenux.github.io/apps/ccc/>) and in the file `keys/fingerprint`, so you have it from two independent places:
+(<https://icenux.github.io/apps/repo-doctor/>) and in the file `keys/fingerprint`, so you have it from two independent places:
 
 ```
 DED1 2904 B5BA E37D 0661  C626 A72C 50E3 F90C D644
@@ -60,7 +60,6 @@ of a release like this: `gpg --import keys/<app>.asc && gpg --verify SHA256SUMS.
 
 | App | Signing key fingerprint |
 | --- | --- |
-| ccc | `D5AE 3DC0 F062 9B5B 97E8  1C45 6A16 DF02 11F8 C1A5` |
 | repo-doctor | `61CB 5447 85F6 CE13 3581  65CD DC0A DD39 ACA4 DB9A` |
 | livem | `A4F1 F280 4AD3 0A96 4BB9  DA30 2330 7E96 9582 AFD9` |
 | displays | `1231 9BE5 B7F6 48ED 8B5D  70E1 2D38 C9DC 9E61 6F6E` |
@@ -90,7 +89,7 @@ The repository always holds only the **latest version** of each app.
 1. The app's release contains `*.deb`, `*.rpm` and/or `*.pkg.tar.zst`, `SHA256SUMS` and `SHA256SUMS.asc` (signed with the app's key).
 2. The app's public key goes to `keys/<app>.asc` and its fingerprint to `keys/<app>.fingerprint`.
 3. Add a line `owner/repository` to `apps.txt` (and after a space the package name, when it differs from the repository name,
-   e.g. `Icenux/ccc_TUI ccc`) and commit to `main`. Merge it only after the signed release exists, otherwise the build fails
+   e.g. `Icenux/Live-M livem`) and commit to `main`. Merge it only after the signed release exists, otherwise the build fails
    on the missing release and nothing is deployed.
 
 GitHub disables scheduled workflows after 60 days without activity in the repository. If the hourly run
