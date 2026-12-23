@@ -78,6 +78,9 @@ of a release like this: `gpg --import keys/<app>.asc && gpg --verify SHA256SUMS.
 - `.github/workflows/publish.yml` – runs the build on a change in `main`, every hour and manually,
   and deploys the result to Pages. On an error (invalid signature, missing package) nothing is deployed
   and the existing repository stays unchanged.
+- `scripts/check.sh` and `.github/workflows/check.yml` – checked on every pull request, without the signing key: the scripts
+  pass `bash -n` and shellcheck, `apps.txt` is valid and every app has its key and a matching fingerprint in `keys/`.
+  Run `scripts/check.sh` locally before opening a pull request.
 - The Icenux key signs the repository metadata: the private one is in the `RELEASE_SIGNING_KEY` secret, the public one
   in `keys/icenux.asc` (fingerprint `keys/fingerprint`). An app's release must have `SHA256SUMS` signed
   with the app's key (`keys/<app>.asc` and `keys/<app>.fingerprint`).
