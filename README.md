@@ -22,7 +22,7 @@ sudo apt update
 ```
 
 Then install an app with `sudo apt install <package>` (`repo-doctor`, `livem`, `displays`, `scrv`, `sound`,
-`swaystat`, `sgc-screensaver`, `hand-written-icon-theme`, `fonts-hand-written`).
+`swaystat`, `sgc-screensaver`, `hand-written-icon-theme`, `hand-written-fonts`).
 
 Fedora (dnf; so far only `repo-doctor` is published as an RPM):
 
@@ -60,7 +60,7 @@ sudo pacman -Sy livem
 
 The fingerprint is also in "Verifying the keys" below. Every package and the database are signed with the Icenux key; a
 package still gets in only through the signed `SHA256SUMS` of its release (see below).
-Arch packages exist for repo-doctor, livem, displays, scrv, sound, swaystat, sgc-screensaver, hand-written-icon-theme and fonts-hand-written, so for every app in the repository.
+Arch packages exist for repo-doctor, livem, displays, scrv, sound, swaystat, sgc-screensaver, hand-written-icon-theme and hand-written-fonts, so for every app in the repository.
 
 ## Verifying the keys
 
@@ -76,7 +76,7 @@ gpg --show-keys --fingerprint /usr/share/keyrings/icenux.asc
 ```
 
 The releases of each app are signed with the key in `keys/<app>.asc` (`sound`, `swaystat`,
-`hand-written-icon-theme` and `fonts-hand-written` share one key, the other apps have their own); you verify the `SHA256SUMS.asc`
+`hand-written-icon-theme` and `hand-written-fonts` share one key, the other apps have their own); you verify the `SHA256SUMS.asc`
 of a release like this: `gpg --import keys/<app>.asc && gpg --verify SHA256SUMS.asc SHA256SUMS`.
 
 | App | Signing key fingerprint |
@@ -89,7 +89,7 @@ of a release like this: `gpg --import keys/<app>.asc && gpg --verify SHA256SUMS.
 | swaystat | `2F08 0A14 8EDF D794 5B12  797E 2560 E766 1934 1805` |
 | sgc-screensaver | `9A97 F6C8 A2EC 7695 9187  4366 B9C5 9E43 05B9 CA8D` |
 | hand-written-icon-theme | `2F08 0A14 8EDF D794 5B12  797E 2560 E766 1934 1805` |
-| fonts-hand-written | `2F08 0A14 8EDF D794 5B12  797E 2560 E766 1934 1805` |
+| hand-written-fonts | `2F08 0A14 8EDF D794 5B12  797E 2560 E766 1934 1805` |
 
 ## How it works
 
