@@ -1,0 +1,27 @@
+name: Check
+# Kontrola pull requestů: syntaxe a shellcheck skriptů, soulad apps.txt a klíčů v keys/ (scripts/check.sh).
+# Nepotřebuje podpisový klíč ani síť a nic nenasazuje; celý build běží až v Publish po sloučení do main.
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: skripty, apps.txt a klíče
+        run: |
+          export GNUPGHOME="$RUNNER_TEMP/gnupg"
+          install -d -m 700 "$GNUPGHOME"
+          scripts/check.sh
