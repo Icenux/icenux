@@ -4,8 +4,9 @@ A shared APT, RPM and pacman (Arch) repository for my applications. It runs on G
 Apps in it so far: [repo-doctor](https://github.com/Icenux/repo-doctor),
 [Live-M](https://github.com/Icenux/Live-M), [displays](https://github.com/Icenux/displays),
 [scrv](https://github.com/Icenux/scrv), [sound](https://github.com/Icenux/sound), [swaystat](https://github.com/Icenux/swaystat),
-[SGC Screensaver](https://github.com/Icenux/arch_SGC_screensaver) and the
-[HandWritten icon theme](https://github.com/Icenux/hand-written-icons).
+[SGC Screensaver](https://github.com/Icenux/arch_SGC_screensaver), the
+[HandWritten icon theme](https://github.com/Icenux/hand-written-icons) and the
+[HandWritten font](https://github.com/Icenux/hand-written-font).
 
 ## How to use it
 
@@ -21,7 +22,7 @@ sudo apt update
 ```
 
 Then install an app with `sudo apt install <package>` (`repo-doctor`, `livem`, `displays`, `scrv`, `sound`,
-`swaystat`, `sgc-screensaver`, `hand-written-icon-theme`).
+`swaystat`, `sgc-screensaver`, `hand-written-icon-theme`, `fonts-hand-written`).
 
 Fedora (dnf; so far only `repo-doctor` is published as an RPM):
 
@@ -59,7 +60,7 @@ sudo pacman -Sy livem
 
 The fingerprint is also in "Verifying the keys" below. Every package and the database are signed with the Icenux key; a
 package still gets in only through the signed `SHA256SUMS` of its release (see below).
-Arch packages exist for repo-doctor, livem, displays, scrv, sound, swaystat, sgc-screensaver and hand-written-icon-theme, so for every app in the repository.
+Arch packages exist for repo-doctor, livem, displays, scrv, sound, swaystat, sgc-screensaver, hand-written-icon-theme and fonts-hand-written, so for every app in the repository.
 
 ## Verifying the keys
 
@@ -74,8 +75,8 @@ DED1 2904 B5BA E37D 0661  C626 A72C 50E3 F90C D644
 gpg --show-keys --fingerprint /usr/share/keyrings/icenux.asc
 ```
 
-The releases of each app are signed with the key in `keys/<app>.asc` (`sound`, `swaystat` and
-`hand-written-icon-theme` share one key, the other apps have their own); you verify the `SHA256SUMS.asc`
+The releases of each app are signed with the key in `keys/<app>.asc` (`sound`, `swaystat`,
+`hand-written-icon-theme` and `fonts-hand-written` share one key, the other apps have their own); you verify the `SHA256SUMS.asc`
 of a release like this: `gpg --import keys/<app>.asc && gpg --verify SHA256SUMS.asc SHA256SUMS`.
 
 | App | Signing key fingerprint |
@@ -88,6 +89,7 @@ of a release like this: `gpg --import keys/<app>.asc && gpg --verify SHA256SUMS.
 | swaystat | `2F08 0A14 8EDF D794 5B12  797E 2560 E766 1934 1805` |
 | sgc-screensaver | `9A97 F6C8 A2EC 7695 9187  4366 B9C5 9E43 05B9 CA8D` |
 | hand-written-icon-theme | `2F08 0A14 8EDF D794 5B12  797E 2560 E766 1934 1805` |
+| fonts-hand-written | `2F08 0A14 8EDF D794 5B12  797E 2560 E766 1934 1805` |
 
 ## How it works
 

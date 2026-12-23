@@ -9,3 +9,4 @@ Icenux/swaystat swaystat
 Icenux/arch_SGC_screensaver sgc-screensaver
 Icenux/sound sound
 Icenux/hand-written-icons hand-written-icon-theme
+Icenux/hand-written-font fonts-hand-written
