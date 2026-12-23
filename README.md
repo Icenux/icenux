@@ -23,6 +23,25 @@ sudo apt update
 Then install an app with `sudo apt install <package>` (`repo-doctor`, `livem`, `displays`, `scrv`, `sound`,
 `swaystat`, `sgc-screensaver`, `hand-written-icon-theme`).
 
+Fedora (dnf; so far only `repo-doctor` is published as an RPM):
+
+```sh
+sudo tee /etc/yum.repos.d/icenux.repo <<'EOF'
+[icenux]
+name=Icenux
+baseurl=https://icenux.github.io/icenux/rpm
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://icenux.github.io/icenux/icenux.asc
+       https://raw.githubusercontent.com/Icenux/icenux/main/keys/repo-doctor.asc
+EOF
+sudo dnf install repo-doctor
+```
+
+dnf shows both fingerprints before it imports the keys; compare them with "Verifying the keys" below. The Icenux key
+signs the repository metadata, the package itself is signed with the app's key.
+
 Arch Linux (pacman repository, signed):
 
 ```sh
@@ -55,7 +74,8 @@ DED1 2904 B5BA E37D 0661  C626 A72C 50E3 F90C D644
 gpg --show-keys --fingerprint /usr/share/keyrings/icenux.asc
 ```
 
-The releases of each app are signed with the app's own key (`keys/<app>.asc`); you verify the `SHA256SUMS.asc`
+The releases of each app are signed with the key in `keys/<app>.asc` (`sound`, `swaystat` and
+`hand-written-icon-theme` share one key, the other apps have their own); you verify the `SHA256SUMS.asc`
 of a release like this: `gpg --import keys/<app>.asc && gpg --verify SHA256SUMS.asc SHA256SUMS`.
 
 | App | Signing key fingerprint |
@@ -92,8 +112,53 @@ The repository always holds only the **latest version** of each app.
 1. The app's release contains `*.deb`, `*.rpm` and/or `*.pkg.tar.zst`, `SHA256SUMS` and `SHA256SUMS.asc` (signed with the app's key).
 2. The app's public key goes to `keys/<app>.asc` and its fingerprint to `keys/<app>.fingerprint`.
 3. Add a line `owner/repository` to `apps.txt` (and after a space the package name, when it differs from the repository name,
-   e.g. `Icenux/Live-M livem`) and commit to `main`. Merge it only after the signed release exists, otherwise the build fails
+   e.g. `Icenux/Live-M livem`) and open a pull request. Merge it only after the signed release exists, otherwise the build fails
    on the missing release and nothing is deployed.
+
+## Removing an app
+
+1. Delete its line from `apps.txt` and its `keys/<app>.asc` and `keys/<app>.fingerprint` (`scripts/check.sh` reports a key
+   without an app), and its entries in this README.
+2. After the merge the next build publishes the repository without it. Installed copies stay on users' systems, they just get
+   no more updates.
+
+## When publishing fails
+
+Nothing is deployed and users keep the last working repository, but no app gets updates until it is fixed.
+The reason is in the log of the failed **Publish** run (Actions tab, or `gh run view <id> --log-failed`), on a line starting
+with `build-site:` (the messages are in Czech):
+
+| Message | Cause and fix |
+| --- | --- |
+| `neplatný podpis SHA256SUMS`, `není podepsaný klíčem …` | The release is signed with another key than `keys/<app>.asc`. Sign it again with the right key, or check why the key changed before you replace it here. |
+| `kontrolní součet balíčku nesedí` | A package was changed after `SHA256SUMS` was made. Do not work around it; find out why and publish a new release. |
+| `verze neodpovídá značce …`, `balíček není '…'` | The version or the name inside the package differs from the release tag or from `apps.txt`. |
+| `chybí keys/…` | The app's key or fingerprint file is missing. |
+| `neuvádí .deb, .rpm ani .pkg.tar.zst` | `SHA256SUMS` of the latest release lists no package. |
+
+An error without `build-site:` from `gh release` usually means that the latest release or its `SHA256SUMS(.asc)` does not
+exist. After the fix run the **Publish** workflow by hand (`gh workflow run publish.yml`) or wait for the hourly run.
+
+## Replacing the Icenux key
+
+The key has no expiry date, so it is replaced only when it leaks or is lost. GitHub never shows a stored secret again,
+so `RELEASE_SIGNING_KEY` is not a backup.
+
+1. Create a new key and store the private part in the `RELEASE_SIGNING_KEY` secret.
+2. In one pull request change `keys/icenux.asc`, `keys/fingerprint` and the fingerprints in this README; change the
+   fingerprint on the apps' website too (`_data/keys.yml` in `Icenux/icenux.github.io`).
+3. Release new versions of the apps whose packages carry the Icenux key.
+4. Tell the users: once the repository is signed with the new key, systems that know only the old one refuse it, updates
+   included. They have to add the new key by hand as in "How to use it", after checking its fingerprint.
+
+If the key leaked, also revoke the old one and say so publicly, as anyone who has it can sign a repository in the name of Icenux.
+
+## Contributing changes
+
+`main` is protected: changes go in through a pull request, the `check` run has to pass and every commit must be signed.
+Before the first commit run `pre-commit install`; it adds the checks from `.pre-commit-config.yaml` to every commit and push.
+
+## Scheduled runs
 
 GitHub disables scheduled workflows after 60 days without activity in the repository. If the hourly run
 stops, just re-enable it in the Actions tab or run it manually.
