@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Kontrola repozitáře bez podpisového klíče a bez sítě (běží na pull requestech, jde spustit i lokálně):
-#   - skripty ve scripts/ projdou `bash -n` a shellcheck
+#   - skripty ve scripts/ projdou `bash -n` a shellcheck (od úrovně warning; poznámky info/style se liší verzí)
 #   - apps.txt má platné řádky a žádnou aplikaci ani balíček dvakrát
 #   - každá aplikace má keys/<balíček>.asc a keys/<balíček>.fingerprint a otisk patří tomu klíči
 #   - keys/fingerprint patří klíči keys/icenux.asc
@@ -39,7 +39,7 @@ command -v shellcheck > /dev/null || fail "chybí shellcheck"
 for f in scripts/*.sh; do
     bash -n "$f" || fail "$f: chyba syntaxe"
     if command -v shellcheck > /dev/null; then
-        shellcheck -s bash "$f" || fail "$f: shellcheck hlásí nálezy"
+        shellcheck -s bash -S warning "$f" || fail "$f: shellcheck hlásí nálezy"
     fi
 done
 
