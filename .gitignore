@@ -1,0 +1,8 @@
+# výstup scripts/build-site.sh
+/dist/
+# lokální klíčenky a tajemství nepatří do repozitáře
+.env
+.env.*
+*.key
+secring.*
+private-keys-v1.d/

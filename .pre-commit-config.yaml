@@ -1,0 +1,29 @@
+# Kontroly před každým commitem a pushem: `pre-commit install`
+# Akce jsou připnuté na SHA commitu (verze je v komentáři).
+default_install_hook_types: [pre-commit, pre-push]
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # v8.30.1
+    hooks:
+      - id: gitleaks
+        stages: [pre-commit, pre-push]
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # v6.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: detect-private-key
+      - id: end-of-file-fixer
+        exclude: '^keys/'
+      - id: trailing-whitespace
+        exclude: '^keys/'
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+  - repo: local
+    hooks:
+      - id: check
+        name: scripts/check.sh (skripty, apps.txt a klíče)
+        entry: scripts/check.sh
+        language: system
+        pass_filenames: false
+        always_run: true
